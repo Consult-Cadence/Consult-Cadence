@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consult Cadence Solutions | Practical Advisory for Schools & Community Programs</title>
+    <meta name="description" content="Consult Cadence Solutions is an independent education and program advisory practice based in Ewing, NJ, supporting NJ schools, charter networks, and community-based organizations.">
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Fonts: Lora (Serif Display) & Inter (Crisp Sans Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cadence: {
+                            950: '#070B2E',
+                            900: '#0D134A', // Exact Brand Midnight Navy from Logo
+                            800: '#161F6D',
+                            700: '#212D8F',
+                            100: '#E8EBF7',
+                            50: '#F4F6FC',
+                        },
+                        amber: {
+                            gold: '#C9A24B',
+                            light: '#DFC178',
+                            dark: '#A68132',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-cadence-900 selection:text-white">
+
+    <!-- =====================================================================
+         STICKY NAVIGATION BAR
+    ====================================================================== -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Emblem SVG + Wordmark -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- Custom Circular Emblem SVG matching user's uploaded logo -->
+                    <svg class="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Consult Cadence Solutions Emblem">
+                        <!-- Solid Midnight Navy Circle Background -->
+                        <circle cx="100" cy="100" r="98" fill="#0D134A"/>
+                        <!-- Crisp White Outer Ring -->
+                        <circle cx="100" cy="100" r="89" stroke="#FFFFFF" stroke-width="2.5"/>
+                        
+                        <!-- Curved Text Paths -->
+                        <defs>
+                            <path id="navTopArc" d="M 32,100 A 68,68 0 1,1 168,100" />
+                            <path id="navBottomArc" d="M 27,104 A 73,73 0 0,0 173,104" />
+                        </defs>
+                        
+                        <!-- Top Curved Text: CONSULT CADENCE -->
+                        <text fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14.5" letter-spacing="2.2">
+                            <textPath href="#navTopArc" startOffset="50%" text-anchor="middle">CONSULT CADENCE</textPath>
+                        </text>
+                        
+                        <!-- Bottom Curved Text: SOLUTIONS -->
+                        <text fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="15.5" letter-spacing="3.5">
+                            <textPath href="#navBottomArc" startOffset="50%" text-anchor="middle">SOLUTIONS</textPath>
+                        </text>
+                        
+                        <!-- Center Bold Interlocking Double-C Monogram -->
+                        <!-- Left C -->
+                        <path d="M 96 73 C 91 67, 84 64, 76 64 C 61 64, 51 78, 51 100 C 51 122, 61 136, 76 136 C 84 136, 91 133, 96 127" 
+                              stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round" fill="none"/>
+                        <!-- Right C -->
+                        <path d="M 134 73 C 129 67, 122 64, 114 64 C 99 64, 89 78, 89 100 C 89 122, 99 136, 114 136 C 122 136, 129 133, 134 127" 
+                              stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round" fill="none"/>
+                    </svg>
+
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-cadence-900 leading-none">
+                            Consult Cadence
+                        </span>
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 mt-1">
+                            Solutions &bull; New Jersey
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#about" class="text-sm font-medium text-slate-600 hover:text-cadence-900 transition-colors">About</a>
+                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-cadence-900 transition-colors">Services</a>
+                    <a href="#sectors" class="text-sm font-medium text-slate-600 hover:text-cadence-900 transition-colors">Sectors</a>
+                    <a href="#approach" class="text-sm font-medium text-slate-600 hover:text-cadence-900 transition-colors">Approach</a>
+                    <a href="#principal" class="text-sm font-medium text-slate-600 hover:text-cadence-900 transition-colors">Principal</a>
+                </nav>
+
+                <!-- Desktop CTA + Mobile Hamburger Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-cadence-900 rounded-lg hover:bg-cadence-800 shadow-sm hover:shadow transition-all">
+                        Start a Conversation
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-lg text-slate-700 hover:text-cadence-900 hover:bg-slate-100 transition-colors">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-1 shadow-xl">
+            <a href="#about" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-cadence-50 hover:text-cadence-900">About the Practice</a>
+            <a href="#services" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-cadence-50 hover:text-cadence-900">Services</a>
+            <a href="#sectors" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-cadence-50 hover:text-cadence-900">Sectors Served</a>
+            <a href="#approach" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-cadence-50 hover:text-cadence-900">How We Work</a>
+            <a href="#principal" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-cadence-50 hover:text-cadence-900">Principal Consultant</a>
+            <div class="pt-3">
+                <a href="#contact" class="mobile-link block w-full py-3.5 px-4 text-center font-semibold text-white bg-cadence-900 rounded-xl hover:bg-cadence-800 transition-colors">
+                    Start a Conversation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             1. HERO SECTION
+        ====================================================================== -->
+        <section class="relative overflow-hidden bg-cadence-900 text-white pt-16 pb-20 sm:pt-24 sm:pb-28">
+            <!-- Subtle geometric line grid overlay -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+            <!-- Soft radial highlight -->
+            <div class="absolute -top-24 right-0 w-96 h-96 bg-cadence-700/30 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <!-- Eyebrow Location & Category Tag -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold uppercase tracking-widest text-amber-light mb-7">
+                        <span class="w-2 h-2 rounded-full bg-amber-gold"></span>
+                        Advisory / New Jersey
+                    </div>
+
+                    <!-- Primary Hero Headline -->
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-tight text-white leading-[1.15]">
+                        Practical advisory for schools and the organizations that serve their families.
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="mt-6 text-base sm:text-xl text-slate-200 leading-relaxed font-normal max-w-2xl">
+                        Consult Cadence Solutions is an independent education and program advisory practice supporting NJ schools, charter networks, and community-based organizations on the work that actually moves students and families forward.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#contact" class="px-7 py-4 text-center text-sm sm:text-base font-semibold text-cadence-950 bg-amber-gold hover:bg-amber-light rounded-xl shadow-lg transition-all">
+                            Start a Conversation
+                        </a>
+                        <a href="#services" class="px-7 py-4 text-center text-sm sm:text-base font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 rounded-xl transition-all">
+                            Explore Practice Areas
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Key Practice Metadata Strip -->
+                <div class="mt-16 pt-8 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Established</p>
+                        <p class="mt-1 font-serif text-lg sm:text-xl font-semibold text-white">2019</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Based</p>
+                        <p class="mt-1 font-serif text-lg sm:text-xl font-semibold text-white">Ewing, NJ</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Practice</p>
+                        <p class="mt-1 font-serif text-lg sm:text-xl font-semibold text-white">Schools + Community Programs</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Principal</p>
+                        <p class="mt-1 font-serif text-lg sm:text-xl font-semibold text-white">Jermaine Kamau, M.Ed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             2. ABOUT THE PRACTICE
+        ====================================================================== -->
+        <section id="about" class="py-20 sm:py-28 bg-white border-b border-slate-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+                    <!-- Left Column: Section Label & Headline -->
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-dark">About the Practice</span>
+                        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-cadence-900 leading-tight">
+                            Twenty-plus years of NJ school leadership, applied to your problem.
+                        </h2>
+                        <div class="mt-6 w-16 h-1 bg-amber-gold rounded-full"></div>
+                    </div>
+
+                    <!-- Right Column: Narrative -->
+                    <div class="lg:col-span-7 space-y-6 text-slate-600 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            Consult Cadence was founded in 2019 to bring building-level school leadership experience to the schools and community organizations that need it most. The work is practical, not theoretical. We come in alongside your team, listen to what is actually happening, and help you move forward with a plan that fits the reality of your building or program.
+                        </p>
+                        <p>
+                            Engagements are designed around the client's question, not around a packaged service. Some are short consultations. Some are multi-month program reviews. All of them are grounded in the same conviction that what matters in education and community work is not what gets written down. <span class="font-medium text-cadence-900">It is what actually happens with the kids and families on the ground.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. SERVICES (FOUR PRACTICE AREAS)
+        ====================================================================== -->
+        <section id="services" class="py-20 sm:py-28 bg-slate-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header -->
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-dark">Services</span>
+                    <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-cadence-900 leading-tight">
+                        Four practice areas. One coherent perspective.
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+                        Each engagement draws from twenty-plus years of leadership across NJ public schools, special services districts, charter operations, statewide programs, and community partnerships.
+                    </p>
+                </div>
+
+                <!-- 2x2 Practice Area Cards -->
+                <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Practice Area 01 -->
+                    <article class="bg-white rounded-2xl p-8 sm:p-9 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-cadence-900/30 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <span class="text-xs font-bold uppercase tracking-widest text-cadence-900 bg-cadence-50 px-3 py-1.5 rounded-lg border border-cadence-100">
+                                    01 / Schools
+                                </span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-cadence-900">
+                                School Leadership &amp; Operations
+                            </h3>
+                            <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Advisory and hands-on support for school leaders navigating day to day building operations, instructional supervision, master scheduling, and the practical work of running a school. Particularly suited to new principals, schools in transition, and schools building out their administrative teams.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-slate-100">
+                            <p class="text-xs font-semibold text-slate-500 tracking-wide">
+                                Building operations &middot; Master schedule &middot; Staff supervision &middot; Family engagement
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Practice Area 02 -->
+                    <article class="bg-white rounded-2xl p-8 sm:p-9 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-cadence-900/30 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <span class="text-xs font-bold uppercase tracking-widest text-cadence-900 bg-cadence-50 px-3 py-1.5 rounded-lg border border-cadence-100">
+                                    02 / Schools
+                                </span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-cadence-900">
+                                Compliance, Program Review &amp; Quality
+                            </h3>
+                            <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Independent program reviews and compliance support for schools and programs serving NJ students. Includes fidelity-of-implementation assessment, gap analysis against NJ DOE and federal regulations, corrective action planning, and technical assistance for school leaders working through audits or improvement requirements.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-slate-100">
+                            <p class="text-xs font-semibold text-slate-500 tracking-wide">
+                                Program review &middot; Fidelity assessment &middot; Section 504 &middot; IEP &amp; special education &middot; HIB compliance
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Practice Area 03 -->
+                    <article class="bg-white rounded-2xl p-8 sm:p-9 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-cadence-900/30 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <span class="text-xs font-bold uppercase tracking-widest text-cadence-900 bg-cadence-50 px-3 py-1.5 rounded-lg border border-cadence-100">
+                                    03 / Schools
+                                </span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-cadence-900">
+                                Coaching, PD &amp; Instructional Leadership
+                            </h3>
+                            <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Job-embedded coaching for teachers and instructional leaders. Coaching cycles built around honest observation, conceptual feedback, and gradual release. Professional development designed to actually change classroom practice, not check a box. Especially effective for schools building out coaching infrastructure or supporting struggling teachers.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-slate-100">
+                            <p class="text-xs font-semibold text-slate-500 tracking-wide">
+                                Coaching cycles &middot; Teacher observation &middot; Rigor &amp; DOK &middot; PLC facilitation
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Practice Area 04 -->
+                    <article class="bg-white rounded-2xl p-8 sm:p-9 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-cadence-900/30 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-4 mb-5">
+                                <span class="text-xs font-bold uppercase tracking-widest text-amber-dark bg-amber-gold/10 px-3 py-1.5 rounded-lg border border-amber-gold/25">
+                                    04 / Community
+                                </span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-semibold text-cadence-900">
+                                Community Programs &amp; Family Services
+                            </h3>
+                            <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Advisory and program support for community-based organizations, TANF programs, and other agencies serving economically disadvantaged families. Brings school-side perspective on what families navigate before, during, and after the school day, and on what makes school-community partnerships actually work for kids.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-slate-100">
+                            <p class="text-xs font-semibold text-slate-500 tracking-wide">
+                                TANF program advisory &middot; School-community partnerships &middot; Program design &middot; Outcomes tracking
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. SECTORS SERVED
+        ====================================================================== -->
+        <section id="sectors" class="py-20 sm:py-28 bg-white border-y border-slate-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-dark">Sectors Served</span>
+                    <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-cadence-900 leading-tight">
+                        The clients we know best.
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+                        Consult Cadence has worked across multiple corners of the NJ education and family services landscape. The breadth is the point. So is the depth.
+                    </p>
+                </div>
+
+                <!-- 4 Sector Columns -->
+                <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Sector 01 -->
+                    <div class="pt-6 border-t-2 border-cadence-900">
+                        <span class="font-serif text-sm font-bold text-amber-dark">01</span>
+                        <h3 class="mt-2 font-serif text-xl font-semibold text-cadence-900">
+                            NJ Public School Districts
+                        </h3>
+                        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                            Traditional district schools at the building and program level, including high-poverty urban districts, suburban districts, and special services districts.
+                        </p>
+                    </div>
+
+                    <!-- Sector 02 -->
+                    <div class="pt-6 border-t-2 border-cadence-900">
+                        <span class="font-serif text-sm font-bold text-amber-dark">02</span>
+                        <h3 class="mt-2 font-serif text-xl font-semibold text-cadence-900">
+                            Charter Schools &amp; Networks
+                        </h3>
+                        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                            Standalone charters and charter networks across NJ and PA, including early-college charter models and schools serving traditionally underserved populations.
+                        </p>
+                    </div>
+
+                    <!-- Sector 03 -->
+                    <div class="pt-6 border-t-2 border-cadence-900">
+                        <span class="font-serif text-sm font-bold text-amber-dark">03</span>
+                        <h3 class="mt-2 font-serif text-xl font-semibold text-cadence-900">
+                            Community-Based Organizations
+                        </h3>
+                        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                            Nonprofits and CBOs delivering programming to children, youth, and families, particularly those serving economically disadvantaged communities.
+                        </p>
+                    </div>
+
+                    <!-- Sector 04 -->
+                    <div class="pt-6 border-t-2 border-cadence-900">
+                        <span class="font-serif text-sm font-bold text-amber-dark">04</span>
+                        <h3 class="mt-2 font-serif text-xl font-semibold text-cadence-900">
+                            TANF &amp; Family Services Programs
+                        </h3>
+                        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                            Temporary Assistance for Needy Families programs and adjacent family service agencies working with families navigating housing, employment, and educational instability.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. HOW WE WORK / APPROACH
+        ====================================================================== -->
+        <section id="approach" class="py-20 sm:py-28 bg-cadence-900 text-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-light">How We Work</span>
+                    <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
+                        A few things we believe about good consulting.
+                    </h2>
+                    <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+                        The work has to fit your building, your program, your families. Engagements are designed around those realities. Here is what that looks like in practice.
+                    </p>
+                </div>
+
+                <!-- 4 Principles Grid -->
+                <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <!-- Principle 1 -->
+                    <div class="p-7 sm:p-8 rounded-2xl bg-white/[0.04] border border-white/10">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-gold"></span>
+                            <h3 class="font-serif text-xl font-semibold text-white">Listen before recommending.</h3>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            The first engagement step is almost always a structured listening period with leadership, staff, and where appropriate, families. The plan that emerges has to fit your reality. Plans built without that listening are the plans that sit in drawers.
+                        </p>
+                    </div>
+
+                    <!-- Principle 2 -->
+                    <div class="p-7 sm:p-8 rounded-2xl bg-white/[0.04] border border-white/10">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-gold"></span>
+                            <h3 class="font-serif text-xl font-semibold text-white">Honest diagnosis is the foundation.</h3>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Real change starts with naming what is actually happening. Not the polished narrative leadership wants to believe, and not the worst-case fears either. Just the honest read of the data and the practice on the ground. Then we build from there.
+                        </p>
+                    </div>
+
+                    <!-- Principle 3 -->
+                    <div class="p-7 sm:p-8 rounded-2xl bg-white/[0.04] border border-white/10">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-gold"></span>
+                            <h3 class="font-serif text-xl font-semibold text-white">Build for handoff, not for dependency.</h3>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            The measure of a good consulting engagement is what holds after we leave. We design every engagement so that your team owns the work by the end of it. If you still need us to maintain it, we did not do the job well.
+                        </p>
+                    </div>
+
+                    <!-- Principle 4 -->
+                    <div class="p-7 sm:p-8 rounded-2xl bg-white/[0.04] border border-white/10">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-gold"></span>
+                            <h3 class="font-serif text-xl font-semibold text-white">Small enough to know your name.</h3>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Consult Cadence is intentionally small. Engagements are led by the principal consultant, not handed off to a junior team. You get twenty-plus years of experience working on your problem directly, and continuity across the full engagement.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. PRINCIPAL CONSULTANT
+        ====================================================================== -->
+        <section id="principal" class="py-20 sm:py-28 bg-white border-b border-slate-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Left / Main Bio Column -->
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-dark">Principal Consultant</span>
+                        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-cadence-900">
+                            Jermaine Kamau, M.Ed.
+                        </h2>
+                        <p class="mt-1 text-sm font-semibold text-slate-500">
+                            Founder &amp; Principal Consultant &bull; Consult Cadence Solutions
+                        </p>
+
+                        <div class="mt-7 space-y-5 text-slate-600 text-base leading-relaxed">
+                            <p>
+                                Twenty-plus years in NJ public education across teaching, building administration, district leadership, and program operations. Nine years as a Vice Principal in Trenton Public Schools. Four years as Principal of Burlington County Special Services School District, supervising 200+ staff serving students with autism, multiple disabilities, and complex learning needs.
+                            </p>
+                            <p>
+                                Subsequent system-level work has included Director of Student Support Services for a statewide virtual public school program, school operations leadership at a Philadelphia charter, and Educational Specialist and Compliance Monitor for Foundations Inc. conducting program reviews across NJ schools.
+                            </p>
+                            <p>
+                                Founded Consult Cadence Solutions in 2019 to bring practical school leadership experience to the schools and community organizations that need it. Continues to consult while pursuing parallel work in cloud and systems technology, which informs how he advises clients on educational technology and AI integration.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right / Credentials & Education Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-50 rounded-2xl p-7 sm:p-8 border border-slate-200/90 space-y-8">
+                            <!-- Certifications -->
+                            <div>
+                                <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-cadence-900 pb-3 border-b border-slate-200">
+                                    NJ Certifications
+                                </h3>
+                                <ul class="mt-4 space-y-3 text-sm text-slate-700 font-medium">
+                                    <li class="flex items-center gap-3">
+                                        <svg class="w-4 h-4 text-amber-dark shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                        <span>NJ Principal Certificate</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <svg class="w-4 h-4 text-amber-dark shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                        <span>NJ Supervisor Certificate</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <svg class="w-4 h-4 text-amber-dark shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                        <span>NJ Teacher of Psychology</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <svg class="w-4 h-4 text-amber-dark shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                        <span>NJ Teacher of Elementary School</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Education -->
+                            <div>
+                                <h3 class="text-xs font-bold uppercase tracking-[0.18em] text-cadence-900 pb-3 border-b border-slate-200">
+                                    Education
+                                </h3>
+                                <div class="mt-4 space-y-4">
+                                    <div>
+                                        <p class="font-serif font-semibold text-cadence-900 text-base">
+                                            M.Ed., Educational Leadership
+                                        </p>
+                                        <p class="text-sm text-slate-600">The College of New Jersey</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-serif font-semibold text-cadence-900 text-base">
+                                            B.S., Psychology
+                                        </p>
+                                        <p class="text-sm text-slate-600">Rutgers University</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. CONTACT SECTION ("START A CONVERSATION")
+        ====================================================================== -->
+        <section id="contact" class="py-20 sm:py-28 bg-slate-50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Left Column: Direct Contact Details -->
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-dark">Contact</span>
+                        <h2 class="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-cadence-900">
+                            Start a conversation.
+                        </h2>
+                        <p class="mt-4 text-base text-slate-600 leading-relaxed">
+                            If you are leading a school, network, or community organization and want a second set of eyes on a hard problem, get in touch. Initial conversations are no-obligation and usually take thirty minutes.
+                        </p>
+
+                        <!-- Contact Details Stack -->
+                        <div class="mt-8 space-y-4">
+                            <!-- Email Card with Copy Button -->
+                            <div class="p-4 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Email</p>
+                                    <a href="mailto:kamausjobs@gmail.com" class="text-sm sm:text-base font-semibold text-cadence-900 hover:underline truncate block">
+                                        kamausjobs@gmail.com
+                                    </a>
+                                </div>
+                                <button onclick="copyEmailAddress()" id="copy-btn" class="px-3 py-1.5 text-xs font-semibold text-cadence-900 bg-cadence-50 hover:bg-cadence-100 rounded-lg border border-cadence-100 transition-colors shrink-0 cursor-pointer">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <!-- Phone Card -->
+                            <div class="p-4 bg-white rounded-xl border border-slate-200">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Phone</p>
+                                <a href="tel:6096389919" class="text-sm sm:text-base font-semibold text-cadence-900 hover:underline">
+                                    609-638-9919
+                                </a>
+                            </div>
+
+                            <!-- LinkedIn Card -->
+                            <div class="p-4 bg-white rounded-xl border border-slate-200">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">LinkedIn</p>
+                                <a href="https://www.linkedin.com/in/jayekamau" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base font-semibold text-cadence-900 hover:underline inline-flex items-center gap-1.5">
+                                    <span>linkedin.com/in/jayekamau</span>
+                                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </div>
+
+                            <!-- Location Card -->
+                            <div class="p-4 bg-white rounded-xl border border-slate-200">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Based In</p>
+                                <p class="text-sm sm:text-base font-semibold text-cadence-900">
+                                    Ewing, NJ / Serving NJ and PA
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Zero-Backend Direct Inquiry Composer -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-2xl p-7 sm:p-10 border border-slate-200/90 shadow-sm">
+                            <h3 class="font-serif text-2xl font-semibold text-cadence-900">
+                                Send a Note Directly
+                            </h3>
+                            <p class="mt-2 text-sm text-slate-600">
+                                Complete the brief fields below to launch a pre-addressed email to Jermaine Kamau with your context.
+                            </p>
+
+                            <form onsubmit="composeDirectEmail(event)" class="mt-6 space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="sender-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Your Name *</label>
+                                        <input type="text" id="sender-name" required placeholder="e.g., Dr. Maria Alvarez" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cadence-900 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label for="sender-org" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">School / Organization *</label>
+                                        <input type="text" id="sender-org" required placeholder="e.g., Trenton Charter Network" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cadence-900 focus:border-transparent">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="practice-area" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Practice Area of Interest</label>
+                                    <select id="practice-area" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cadence-900 focus:border-transparent">
+                                        <option value="General Exploratory Conversation">General Exploratory Conversation (30 mins)</option>
+                                        <option value="01 / School Leadership & Operations">01 / School Leadership &amp; Operations</option>
+                                        <option value="02 / Compliance, Program Review & Quality">02 / Compliance, Program Review &amp; Quality</option>
+                                        <option value="03 / Coaching, PD & Instructional Leadership">03 / Coaching, PD &amp; Instructional Leadership</option>
+                                        <option value="04 / Community Programs & Family Services">04 / Community Programs &amp; Family Services</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="problem-summary" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">What are you working through? *</label>
+                                    <textarea id="problem-summary" rows="4" required placeholder="Share a few sentences about your school, program, or the question on your desk..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cadence-900 focus:border-transparent"></textarea>
+                                </div>
+
+                                <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-cadence-900 hover:bg-cadence-800 text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
+                                        Open in Email App &rarr;
+                                    </button>
+                                    <span id="form-status" class="text-xs font-medium text-emerald-700 hidden">
+                                        Opening your email client...
+                                    </span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="bg-cadence-950 text-slate-300 py-14 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-10 border-b border-white/10">
+                <!-- Footer Logo & Brand -->
+                <div class="flex items-center gap-3.5">
+                    <svg class="w-12 h-12 shrink-0" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Consult Cadence Solutions Emblem">
+                        <circle cx="100" cy="100" r="98" fill="#0D134A"/>
+                        <circle cx="100" cy="100" r="89" stroke="#FFFFFF" stroke-width="2.5"/>
+                        <defs>
+                            <path id="footerTopArc" d="M 32,100 A 68,68 0 1,1 168,100" />
+                            <path id="footerBottomArc" d="M 27,104 A 73,73 0 0,0 173,104" />
+                        </defs>
+                        <text fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="14.5" letter-spacing="2.2">
+                            <textPath href="#footerTopArc" startOffset="50%" text-anchor="middle">CONSULT CADENCE</textPath>
+                        </text>
+                        <text fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="15.5" letter-spacing="3.5">
+                            <textPath href="#footerBottomArc" startOffset="50%" text-anchor="middle">SOLUTIONS</textPath>
+                        </text>
+                        <path d="M 96 73 C 91 67, 84 64, 76 64 C 61 64, 51 78, 51 100 C 51 122, 61 136, 76 136 C 84 136, 91 133, 96 127" 
+                              stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round" fill="none"/>
+                        <path d="M 134 73 C 129 67, 122 64, 114 64 C 99 64, 89 78, 89 100 C 89 122, 99 136, 114 136 C 122 136, 129 133, 134 127" 
+                              stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round" fill="none"/>
+                    </svg>
+                    <div>
+                        <p class="font-serif font-semibold text-white text-lg">Consult Cadence Solutions</p>
+                        <p class="text-xs text-slate-400">Ewing, NJ &bull; Serving NJ and PA</p>
+                    </div>
+                </div>
+
+                <!-- Footer Quick Navigation -->
+                <nav class="flex flex-wrap gap-x-7 gap-y-2 text-sm text-slate-400">
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#sectors" class="hover:text-white transition-colors">Sectors</a>
+                    <a href="#approach" class="hover:text-white transition-colors">Approach</a>
+                    <a href="#principal" class="hover:text-white transition-colors">Principal</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </nav>
+            </div>
+
+            <!-- Copyright & Principal Attribution -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 Consult Cadence Solutions</p>
+                <p>Jermaine Kamau, M.Ed. / Principal Consultant</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT INTERACTIVITY
+    ====================================================================== -->
+    <script>
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Copy Email to Clipboard
+        function copyEmailAddress() {
+            const email = 'kamausjobs@gmail.com';
+            const copyBtn = document.getElementById('copy-btn');
+            
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            copyBtn.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+            
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+                copyBtn.classList.remove('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+            }, 2200);
+        }
+
+        // Compose Pre-filled Email via mailto (100% Free, Zero Backend Required)
+        function composeDirectEmail(event) {
+            event.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const org = document.getElementById('sender-org').value.trim();
+            const area = document.getElementById('practice-area').value;
+            const summary = document.getElementById('problem-summary').value.trim();
+
+            const subject = encodeURIComponent(`Consult Cadence Inquiry: ${org} (${area})`);
+            const body = encodeURIComponent(
+                `Hi Jermaine,\n\n` +
+                `Name: ${name}\n` +
+                `School / Organization: ${org}\n` +
+                `Practice Area: ${area}\n\n` +
+                `Context:\n${summary}\n\n` +
+                `Looking forward to connecting for an initial 30-minute conversation.`
+            );
+
+            const statusEl = document.getElementById('form-status');
+            statusEl.classList.remove('hidden');
+
+            window.location.href = `mailto:kamausjobs@gmail.com?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
