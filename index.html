@@ -636,6 +636,13 @@
                                 </div>
 
                                 <div>
+                                    <label for="sender-email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Your Email *</label>
+                                    <input type="email" id="sender-email" required placeholder="you@school.org" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cadence-900 focus:border-transparent">
+                                </div>
+
+                                <input type="text" id="company-website" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+
+                                <div>
                                     <label for="practice-area" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Practice Area of Interest</label>
                                     <select id="practice-area" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cadence-900 focus:border-transparent">
                                         <option value="General Exploratory Conversation">General Exploratory Conversation (30 mins)</option>
@@ -652,11 +659,11 @@
                                 </div>
 
                                 <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                    <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-cadence-900 hover:bg-cadence-800 text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
-                                        Open in Email App &rarr;
+                                    <button type="submit" id="form-submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-cadence-900 hover:bg-cadence-800 text-white font-semibold text-sm shadow-sm transition-all cursor-pointer">
+                                        Send Message &rarr;
                                     </button>
                                     <span id="form-status" class="text-xs font-medium text-emerald-700 hidden">
-                                        Opening your email client...
+                                        Sending...
                                     </span>
                                 </div>
                             </form>
@@ -770,28 +777,50 @@
             }, 2200);
         }
 
-        // Compose Pre-filled Email via mailto (100% Free, Zero Backend Required)
-        function composeDirectEmail(event) {
+        // Send the form through FormSubmit (free, no account). If it fails, open the visitor's email app instead.
+        async function composeDirectEmail(event) {
             event.preventDefault();
             const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
             const org = document.getElementById('sender-org').value.trim();
             const area = document.getElementById('practice-area').value;
             const summary = document.getElementById('problem-summary').value.trim();
-
-            const subject = encodeURIComponent(`Consult Cadence Inquiry: ${org} (${area})`);
-            const body = encodeURIComponent(
-                `Hi Jermaine,\n\n` +
-                `Name: ${name}\n` +
-                `School / Organization: ${org}\n` +
-                `Practice Area: ${area}\n\n` +
-                `Context:\n${summary}\n\n` +
-                `Looking forward to connecting for an initial 30-minute conversation.`
-            );
-
+            const honey = document.getElementById('company-website').value;
             const statusEl = document.getElementById('form-status');
-            statusEl.classList.remove('hidden');
-
-            window.location.href = `mailto:consultcadencesolutions@gmail.com?subject=${subject}&body=${body}`;
+            const btn = document.getElementById('form-submit');
+            if (honey) { return; }
+            statusEl.textContent = 'Sending...';
+            statusEl.className = 'text-xs font-medium text-slate-600';
+            btn.disabled = true;
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/consultcadencesolutions@gmail.com', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        _subject: `Consult Cadence Inquiry: ${org} (${area})`,
+                        _replyto: email,
+                        _template: 'table',
+                        'Name': name,
+                        'Email': email,
+                        'School / Organization': org,
+                        'Practice Area': area,
+                        'Message': summary
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || String(data.success) !== 'true') { throw new Error(data.message || 'Send failed'); }
+                event.target.reset();
+                statusEl.textContent = 'Thank you. Your message was sent, and Jermaine will be in touch soon.';
+                statusEl.className = 'text-xs font-medium text-emerald-700';
+            } catch (err) {
+                const subject = encodeURIComponent(`Consult Cadence Inquiry: ${org} (${area})`);
+                const body = encodeURIComponent(`Hi Jermaine,\n\nName: ${name}\nEmail: ${email}\nSchool / Organization: ${org}\nPractice Area: ${area}\n\nContext:\n${summary}`);
+                statusEl.textContent = 'Opening your email app instead...';
+                statusEl.className = 'text-xs font-medium text-amber-700';
+                window.location.href = `mailto:consultcadencesolutions@gmail.com?subject=${subject}&body=${body}`;
+            } finally {
+                btn.disabled = false;
+            }
         }
     </script>
 </body>
